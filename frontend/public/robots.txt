@@ -1,0 +1,43 @@
+User-agent: *
+Allow: /
+
+# Allow crawling of trainer profiles and listings
+Allow: /trainer/*
+Allow: /trainers*
+
+# Block authentication and user-specific pages
+Disallow: /auth
+Disallow: /profile
+Disallow: /payment
+Disallow: /chat
+Disallow: /booking/*
+Disallow: /update-portfolio
+Disallow: /trainer-dashboard
+Disallow: /services-management
+
+# Block API endpoints
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://trainzy.com/sitemap.xml
+
+# Crawl delay (optional - be respectful)
+Crawl-delay: 1
+
+# Google specific rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Bing specific rules  
+User-agent: bingbot
+Allow: /
+Crawl-delay: 1
+
+# Social media crawlers
+User-agent: facebookexternalhit/*
+Allow: /
+User-agent: Twitterbot
+Allow: /
+User-agent: LinkedInBot
+Allow: /
