@@ -43,9 +43,7 @@ const PORT = process.env.PORT || 5001;
 // Initialize Socket.IO
 const io = new SocketServer(server, {
   cors: {
-    origin: process.env.NODE_ENV === 'production' 
-      ? ['https://trainzy.fit', 'https://www.trainzy.fit']
-      : [process.env.FRONTEND_URL || 'http://localhost:3000', 'http://localhost:3001'],
+    origin: [process.env.FRONTEND_URL, 'https://trainzy.fit', 'https://www.trainzy.fit', 'http://localhost:3000', 'http://localhost:3001'].filter(Boolean),
     methods: ['GET', 'POST'],
     credentials: true
   },
@@ -63,14 +61,7 @@ app.use(helmet());
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' 
-    ? ['https://trainzy.com', 'https://www.trainzy.com','https://admin.trainzy.fit', 'http://localhost:3000']
-    : [
-        process.env.FRONTEND_URL || 'http://localhost:3000',
-        'http://localhost:3001',  // Admin portal
-        'http://127.0.0.1:3000',
-        'http://127.0.0.1:3001'
-      ],
+  origin: [process.env.FRONTEND_URL, 'https://trainzy.fit', 'https://www.trainzy.fit', 'https://admin.trainzy.fit', 'http://localhost:3000', 'http://localhost:3001', 'http://127.0.0.1:3000'].filter(Boolean),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
