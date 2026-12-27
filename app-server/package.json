@@ -1,0 +1,50 @@
+{
+  "name": "trainzy-backend",
+  "version": "1.0.0",
+  "description": "Trainzy Backend API with MongoDB and Clerk",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "seed:noida": "node scripts/seedNoidaTrainers.js",
+    "seed:admins": "node scripts/seedAdmins.js",
+    "fix:services": "node scripts/fixTrainerServices.js",
+    "fix:services-quick": "node scripts/quickFixServices.js"
+  },
+  "keywords": [
+    "trainzy",
+    "fitness",
+    "api",
+    "mongodb",
+    "clerk"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@clerk/clerk-sdk-node": "^4.13.11",
+    "aws-sdk": "^2.1692.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.17.0",
+    "mongoose": "^8.16.1",
+    "multer": "^2.0.1",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.5",
+    "openai": "^5.10.1",
+    "razorpay": "^2.9.6",
+    "socket.io": "^4.8.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
